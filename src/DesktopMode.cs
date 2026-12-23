@@ -132,7 +132,7 @@ internal sealed class DesktopMode
         if (Keyboard != null) { Keyboard.Close(); return; }
         Claim();
         Release();
-        Keyboard = new KeyboardWindow(pad, Map, output);
+        Keyboard = new KeyboardWindow(pad, output);
         Keyboard.Closed += (_, _) =>
         {
             Keyboard = null;
@@ -188,18 +188,20 @@ internal sealed class DesktopMode
             ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterScreen,
             FontFamily = ControllerArt.Font,
             SizeToContent = SizeToContent.WidthAndHeight, Title = "Turn off Input Mode?",
-            Content = new Border { Background = new SolidColorBrush(Color.FromRgb(28,28,32)), Padding = new(28),
-                BorderBrush = Brushes.SlateGray, BorderThickness = new(1), Child = body }
+            Content = new Border { Padding = new(28), BorderBrush = Brushes.SlateGray, BorderThickness = new(1), Child = body }
         };
+        prompt.SetResourceReference(Window.BackgroundProperty,"Dialog");
+        prompt.SetResourceReference(Window.ForegroundProperty,"Ink");
         prompt.Resources[typeof(Button)] = Application.Current.MainWindow.FindResource(typeof(Button));
         body.Children.Add(new TextBlock { Text = "Turn off Input Mode?", FontSize = 22,
-            Foreground = Brushes.WhiteSmoke, FontWeight = FontWeights.SemiBold });
+              FontWeight = FontWeights.SemiBold });
         body.Children.Add(new TextBlock { Text = "Controller mouse and keyboard input will stop.",
-            Foreground = Brushes.LightGray, FontSize = 15, Margin = new(0,8,0,22) });
+              FontSize = 15, Margin = new(0,8,0,22) });
         var buttons = new StackPanel { Orientation = Orientation.Horizontal };
         body.Children.Add(buttons);
-        var cancel = new Button { Content = $"{pad.Label(1)}   Cancel", Width = 165, Margin = new(0,0,12,0),
-            Background = new SolidColorBrush(Color.FromRgb(54,53,63)), Foreground = Brushes.WhiteSmoke };
+        var cancel = new Button { Content = $"{pad.Label(1)}   Cancel", Width = 165, Margin = new(0,0,12,0) };
+        cancel.SetResourceReference(Button.BackgroundProperty,"Control");
+        cancel.SetResourceReference(Button.ForegroundProperty,"Ink");
         var accept = new Button { Content = $"{pad.Label(0)}   Turn off", Width = 165 };
         buttons.Children.Add(cancel);
         buttons.Children.Add(accept);

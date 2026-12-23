@@ -309,17 +309,28 @@ internal static class SmokeTest
             CheckDesktop(devices[xbox]);
             window.Empty.Visibility = Visibility.Collapsed;
             window.Scroller.Visibility = Visibility.Visible;
-            window.CountLabel.Text = "2";
-            window.Status.Text = "Connected";
-            window.Cards.Children.Add(cards[xbox]);
+            window.CountLabel.Text = "1";
             window.Cards.Children.Add(cards[ps]);
-            cards[xbox].Edit();
+            cards[ps].Edit();
             Check(window.EditorHost.Content is BindingEditor,"Change Keybinds didn't replace the dashboard");
             ((BindingEditor)window.EditorHost.Content).Close();
             var panel = cards[ps].Vibration;
             void TogglePanel() => cards[ps].TestButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
             TogglePanel();
             Check(panel.Visibility == Visibility.Visible, "Panel failed to open");
+            var logo = window.TitleLogo.Source;
+            foreach (bool dark in new[] {false,true})
+            {
+                window.DarkTheme.IsChecked = dark;
+                window.DarkTheme.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Layout(root,(int)window.Width,(int)window.Height);
+                Check(Theme.Dark == dark && window.TitleLogo.Source != null && window.TitleLogo.Source != logo,"Theme and logo");
+                logo = window.TitleLogo.Source;
+                Check(window.Scroller.ViewportHeight > 0 && window.Scroller.ScrollableHeight == 0 && panel.ActualHeight > 0,
+                    $"Vibration panel overflows by {window.Scroller.ScrollableHeight}");
+            }
+            window.Cards.Children.Add(cards[xbox]);
+            window.CountLabel.Text = "2";
             panel.Switch.IsChecked = true;
             Check(motors == (32768,32768), $"Default intensity failed: {motors}");
             panel.Intensity.Value = 80;

@@ -120,10 +120,7 @@ internal partial class BindingEditor : UserControl
         MakeKeypad.Visibility = Movement.Visibility;
         MakeKeypad.Content = action?.Kind == ActionKind.Keypad ? "Edit keypad" : "Make keypad";
         string missing = Result.Missing;
-        Message.Text = missing.Length > 0 ? "Required: " + missing : i >= 28
-            ? "One stick must move the pointer. The other can act as a keypad."
-            : "Desktop input is paused while editing.";
-        Message.Foreground = missing.Length > 0 ? Brushes.Salmon : Brushes.Silver;
+        Message.Text = missing.Length > 0 ? "Required: " + missing : "";
     }
 
     void ChangeMode(object sender,RoutedEventArgs e)
@@ -191,7 +188,7 @@ internal partial class BindingEditor : UserControl
         for (int i = 0; i < buttons.Length; i++)
         {
             buttons[i].Content = $"{Directions[i]}   {(i == active ? "…" : Assignment.KeyName(directionKeys[i]))}";
-            buttons[i].Background = Fill(i == active ? "#255961" : "#34343D");
+            buttons[i].SetResourceReference(Button.BackgroundProperty,i == active ? "Hover" : "Control");
         }
         Instructions.Text = active >= 0 ? $"Press a key for {Directions[active]}. Esc cancels this change." :
             "Click a direction, then press a key. Diagonals hold two keys." +

@@ -19,7 +19,9 @@ public partial class MainWindow : Window
     static int Main(string[] args)
     {
         var app = new Application();
-        if (args.Contains("--test")) return SmokeTest.Run();
+        bool testing = args.Contains("--test");
+        Theme.Initialize(testing);
+        if (testing) return SmokeTest.Run();
         return app.Run(new MainWindow());
     }
 
@@ -34,11 +36,13 @@ public partial class MainWindow : Window
         using var identity = WindowsIdentity.GetCurrent();
         if (new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator))
             AdminButton.Visibility = Visibility.Collapsed;
-        SourceInitialized += (_, _) =>
+        DarkTheme.IsChecked = Theme.Dark;
+        DarkTheme.Click += (_,_) =>
         {
-            int dark = 1;
-            DwmSetWindowAttribute(new WindowInteropHelper(this).Handle, 20, ref dark, 4);
+            Theme.Apply(DarkTheme.IsChecked == true,save: !testing);
+            UpdateChrome();
         };
+        SourceInitialized += (_,_) => UpdateChrome();
         timer.Tick += (_, _) => Poll(false);
         if (!testing) Loaded += (_, _) => Poll(true);
         StateChanged += (_,_) =>
@@ -58,6 +62,13 @@ public partial class MainWindow : Window
             }
         };
         Closed += (_, _) => { timer.Stop(); ReleaseCards(); monitor?.Dispose(); };
+    }
+
+    void UpdateChrome()
+    {
+        int dark = Theme.Dark ? 1 : 0;
+        var handle = new WindowInteropHelper(this).Handle;
+        if (handle != 0) DwmSetWindowAttribute(handle,20,ref dark,4);
     }
 
     void Minimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -161,8 +172,6 @@ public partial class MainWindow : Window
             monitor = null;
             ReleaseCards();
             UpdateCount();
-            Light.Fill = Brushes.Orange;
-            Status.Text = "Input unavailable";
             Hint.Text = "Check that SDL3.dll is beside Contrax.exe, then refresh.";
             Hint.ToolTip = ex.Message;
         }
@@ -174,8 +183,6 @@ public partial class MainWindow : Window
         CountLabel.Text = cards.Count.ToString();
         Empty.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
         Scroller.Visibility = empty ? Visibility.Collapsed : Visibility.Visible;
-        Status.Text = empty ? "Listening" : "Connected";
-        Light.Fill = Card.Green;
         Hint.Text = "Connect an Xbox or PlayStation controller via USB or Bluetooth.";
         Hint.ToolTip = null;
     }

@@ -53,7 +53,7 @@ internal partial class VibrationPanel : UserControl
         if (!pad.Rumble(low, high))
         {
             Switch.IsChecked = false;
-            StateLabel.Text = "Vibration unavailable on this connection";
+            StateLabel.Text = "Unavailable";
         }
     }
 

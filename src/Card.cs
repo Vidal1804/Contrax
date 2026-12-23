@@ -31,14 +31,14 @@ internal sealed class Card : Border
         Margin = new(0,0,0,14);
         Padding = new(22);
         CornerRadius = new(12);
-        Background = Color("#171719");
-        BorderBrush = Color("#323236");
+        SetResourceReference(BackgroundProperty,"Panel");
+        SetResourceReference(BorderBrushProperty,"Line");
         BorderThickness = new(1);
         var root = new StackPanel();
         Child = root;
         mode = new DesktopMode(device);
         mode.Changed += RefreshControls;
-        root.Children.Add(new TextBlock { Text = pad.Name, Foreground = Brushes.WhiteSmoke, FontSize = 19,
+        root.Children.Add(new TextBlock { Text = pad.Name, FontSize = 19,
             FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis });
         Vibration = new(device) { Visibility = Visibility.Collapsed };
         var grid = new Grid { Margin = new(0,18,0,0) };
@@ -49,7 +49,8 @@ internal sealed class Card : Border
         grid.Children.Add(left);
         left.Children.Add(new Viewbox { Child = image, MaxHeight = 288 });
         values.TextAlignment = held.TextAlignment = TextAlignment.Center;
-        held.Foreground = Accent;
+        held.SetResourceReference(TextBlock.ForegroundProperty,"Violet");
+        values.SetResourceReference(TextBlock.ForegroundProperty,"Muted");
         left.Children.Add(values);
         left.Children.Add(held);
         var right = new StackPanel { Margin = new(18,0,0,0), VerticalAlignment = VerticalAlignment.Center, MaxWidth = 340 };
@@ -57,8 +58,9 @@ internal sealed class Card : Border
         grid.Children.Add(right);
         Button ActionButton(string label, Action click)
         {
-            var button = new Button { Content = label, Height = 46, Margin = new(0,5,0,5),
-                Background = Color("#303036"), Foreground = Brushes.WhiteSmoke };
+            var button = new Button { Content = label, Height = 46, Margin = new(0,5,0,5) };
+            button.SetResourceReference(Button.BackgroundProperty,"Control");
+            button.SetResourceReference(Button.ForegroundProperty,"Ink");
             button.Click += (_, _) => click();
             right.Children.Add(button);
             return button;
@@ -69,20 +71,28 @@ internal sealed class Card : Border
         TestButton = ActionButton("Test vibration", ToggleTest);
         hint.TextAlignment = TextAlignment.Center;
         hint.Margin = new(0,10,0,0);
+        hint.SetResourceReference(TextBlock.ForegroundProperty,"Danger");
         right.Children.Add(hint);
-        root.Children.Add(Vibration);
+        right.Children.Add(Vibration);
         RefreshControls();
     }
 
     void RefreshControls()
     {
         input.Content = mode.Enabled ? "Input Mode   •   On" : "Input Mode   •   Off";
-        input.Background = mode.Enabled ? Green : Accent;
-        input.Foreground = Color("#1B142B");
+        if (mode.Enabled)
+        {
+            input.Background = Green;
+            input.Foreground = Color("#1B142B");
+        }
+        else
+        {
+            input.SetResourceReference(Button.BackgroundProperty,"Primary");
+            input.SetResourceReference(Button.ForegroundProperty,"OnPrimary");
+        }
         keyboard.Content = mode.Keyboard != null ? "Hide Keyboard" : "Show Keyboard";
-        var b = mode.Map;
-        string offHint = mode.Enabled && b.Disable is int off ? $"\n{pad.Label(off)} · Input Mode off" : "";
-        hint.Text = mode.Error ?? $"{(b.LeftStick ? "L" : "R")}-stick · Mouse   {pad.Label(b.Show)} · Keyboard\n{pad.Label(b.Left)} + {pad.Label(b.Right)} · Middle click{offHint}";
+        hint.Text = mode.Error ?? "";
+        hint.Visibility = mode.Error == null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     void ToggleTest()
@@ -90,7 +100,6 @@ internal sealed class Card : Border
         bool open = Vibration.Visibility == Visibility.Collapsed;
         Vibration.SetOpen(open);
         TestButton.Content = open ? "Close test" : "Test vibration";
-        if (open) Vibration.BringIntoView();
     }
 
     internal void Edit()

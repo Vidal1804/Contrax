@@ -9,7 +9,7 @@
     <ApplicationIcon>icon\Contrax.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Resource Include="icon\Contrax.ico;icon\Contrax-title.png;Fonts\*.ttf;Fonts\*.otf"/>
+    <Resource Include="icon\Contrax.ico;icon\Contrax-title.png;icon\Contrax-light.png;Fonts\*.ttf;Fonts\*.otf"/>
     <None Update="Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest"/>
     <None Update="native\SDL3.dll" Link="SDL3.dll" CopyToOutputDirectory="PreserveNewest"/>
     <None Update="SDL-LICENSE.txt" CopyToOutputDirectory="PreserveNewest"/>

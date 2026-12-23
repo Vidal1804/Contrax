@@ -3,7 +3,7 @@
  xmlns:local="clr-namespace:Contrax"
  Title="Contrax" Width="1080" Height="784" MinWidth="800" MinHeight="570"
  FontFamily="{x:Static local:ControllerArt.Font}" Icon="/icon/Contrax.ico"
- Background="#101011" Foreground="#F1EFF5" FontSize="15" WindowStartupLocation="CenterScreen">
+ Background="{DynamicResource Page}" Foreground="{DynamicResource Ink}" FontSize="15" WindowStartupLocation="CenterScreen">
  <WindowChrome.WindowChrome>
   <WindowChrome CaptionHeight="57" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
  </WindowChrome.WindowChrome>
@@ -13,7 +13,7 @@
    <Setter Property="Height" Value="34"/>
    <Setter Property="Width" Value="40"/>
    <Setter Property="Margin" Value="2,0"/>
-   <Setter Property="Foreground" Value="#E3E0ED"/>
+   <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
    <Setter Property="Background" Value="Transparent"/>
    <Setter Property="Focusable" Value="False"/>
    <Setter Property="Template">
@@ -24,7 +24,7 @@
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="#403952"/>
+        <Setter Property="Background" Value="{DynamicResource Hover}"/>
        </Trigger>
        <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -44,7 +44,7 @@
     <Setter.Value>
      <ControlTemplate TargetType="Button">
       <Border Name="Surface" Background="{TemplateBinding Background}">
-       <Path Data="M0 0L12 12M0 12L12 0" Stroke="White" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       <Path Data="M0 0L12 12M0 12L12 0" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
       </Border>
       <ControlTemplate.Triggers>
        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#BD3546"/></Trigger>
@@ -70,8 +70,8 @@
    </Setter>
   </Style>
   <Style TargetType="Button">
-   <Setter Property="Background" Value="#B9A2FF"/>
-   <Setter Property="Foreground" Value="#1B142B"/>
+   <Setter Property="Background" Value="{DynamicResource Primary}"/>
+   <Setter Property="Foreground" Value="{DynamicResource OnPrimary}"/>
    <Setter Property="FontWeight" Value="SemiBold"/>
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="Padding" Value="24,11"/>
@@ -90,7 +90,7 @@
    </Setter>
   </Style>
   <Style TargetType="ComboBox">
-   <Setter Property="Foreground" Value="#F3F1FC"/>
+   <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
    <Setter Property="Template">
     <Setter.Value>
      <ControlTemplate TargetType="ComboBox">
@@ -99,18 +99,18 @@
         IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
         <ToggleButton.Template>
          <ControlTemplate TargetType="ToggleButton">
-          <Border Name="Surface" Background="#303037" CornerRadius="7">
-           <Path Data="M0 0L4 4L8 0" Stroke="#C5C1CF" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <Border Name="Surface" Background="{DynamicResource Control}" CornerRadius="7">
+           <Path Data="M0 0L4 4L8 0" Stroke="{DynamicResource Muted}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
           </Border>
           <ControlTemplate.Triggers>
-           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#42414C"/></Trigger>
+           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
           </ControlTemplate.Triggers>
          </ControlTemplate>
         </ToggleButton.Template>
        </ToggleButton>
        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center" Margin="10,0,24,0" IsHitTestVisible="False"/>
        <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True">
-        <Border Background="#28282E" BorderBrush="#464551" BorderThickness="1" CornerRadius="6" Padding="4"
+        <Border Background="{DynamicResource Dialog}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Padding="4"
                 MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
          <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
         </Border>
@@ -126,10 +126,10 @@
        <Setter.Value>
         <ControlTemplate TargetType="ComboBoxItem">
          <Border Name="Option" Background="Transparent" Padding="7,5" CornerRadius="5">
-          <ContentPresenter TextElement.Foreground="#F1EFF5"/>
+          <ContentPresenter TextElement.Foreground="{DynamicResource Ink}"/>
          </Border>
          <ControlTemplate.Triggers>
-          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Option" Property="Background" Value="#52476B"/></Trigger>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Option" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
          </ControlTemplate.Triggers>
         </ControlTemplate>
        </Setter.Value>
@@ -143,24 +143,24 @@
   <Grid.RowDefinitions>
     <RowDefinition Height="62"/><RowDefinition/>
   </Grid.RowDefinitions>
-   <Border Background="#19191D" BorderBrush="#313038" BorderThickness="0,0,0,1" Padding="16,0,10,0">
+   <Border Background="{DynamicResource Bar}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,0,10,0">
     <DockPanel>
-     <Image Width="48" Height="48" Source="/icon/Contrax-title.png" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <Image x:Name="TitleLogo" Width="48" Height="48" Source="{DynamicResource TitleLogo}" RenderOptions.BitmapScalingMode="HighQuality"/>
      <TextBlock Text="Contrax" FontSize="23" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0"/>
      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-      <Border Background="#3A3940" Width="1" Height="22" Margin="18,0,10,0"/>
+      <Border Background="{DynamicResource Line}" Width="1" Height="22" Margin="18,0,10,0"/>
       <Button x:Name="MinButton" Style="{StaticResource CaptionButton}" ToolTip="Minimize" AutomationProperties.Name="Minimize" Click="Minimize">
-       <Path Data="M0 6H13" Stroke="#DEDCEA" StrokeThickness="1.5"/>
+       <Path Data="M0 6H13" Stroke="{DynamicResource Ink}" StrokeThickness="1.5"/>
       </Button>
       <Button x:Name="SizeButton" Style="{StaticResource CaptionButton}" ToolTip="Maximize" AutomationProperties.Name="Maximize or restore" Click="ResizeWindow">
-       <Path x:Name="SizeIcon" Data="M0 0H12V12H0Z" Stroke="#DEDCEA" StrokeThickness="1.4"/>
+       <Path x:Name="SizeIcon" Data="M0 0H12V12H0Z" Stroke="{DynamicResource Ink}" StrokeThickness="1.4"/>
       </Button>
       <Button x:Name="CloseButton" Style="{StaticResource CaptionButton}" Tag="Close" ToolTip="Close" AutomationProperties.Name="Close" Click="Exit">
-       <Path Data="M0 0L12 12M0 12L12 0" Stroke="#DEDCEA" StrokeThickness="1.5"/>
+       <Path Data="M0 0L12 12M0 12L12 0" Stroke="{DynamicResource Ink}" StrokeThickness="1.5"/>
       </Button>
      </StackPanel>
      <Button x:Name="AdminButton" DockPanel.Dock="Right" WindowChrome.IsHitTestVisibleInChrome="True"
-             Focusable="False" VerticalAlignment="Center" Background="#332D43" Foreground="#D3C3FF"
+             Focusable="False" VerticalAlignment="Center" Background="{DynamicResource Tint}" Foreground="{DynamicResource Violet}"
              Padding="15,9" Margin="10,0,0,0" Click="RunAsAdmin"
              ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="20000">
       <Button.ToolTip>
@@ -168,25 +168,57 @@
                 FontFamily="{x:Static local:ControllerArt.Font}" FontSize="14">
         <ToolTip.Template>
          <ControlTemplate TargetType="ToolTip">
-          <Border Background="#242429" CornerRadius="12" BorderBrush="#494355" BorderThickness="1" Padding="16">
+          <Border Background="{DynamicResource Dialog}" CornerRadius="12" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="16">
            <ContentPresenter/>
           </Border>
          </ControlTemplate>
         </ToolTip.Template>
         <StackPanel Width="310">
-         <TextBlock Text="Input not working in a game or app?" Foreground="#D3C3FF" FontWeight="SemiBold" Margin="0,0,0,7"/>
-         <TextBlock TextWrapping="Wrap" Foreground="#E3E1EA" LineHeight="20"
+         <TextBlock Text="Input not working in a game or app?" Foreground="{DynamicResource Violet}" FontWeight="SemiBold" Margin="0,0,0,7"/>
+         <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Ink}" LineHeight="20"
                     Text="Windows can block Contrax from sending input to a window running with higher permissions. Restarting Contrax as administrator can help. Some games also block simulated input independently."/>
         </StackPanel>
        </ToolTip>
       </Button.ToolTip>
       <StackPanel Orientation="Horizontal">
        <Path Data="M7 1L13 3V7Q13 12 7 15Q1 12 1 7V3Z M7 1V15 M1 7H13"
-             Stroke="#C7B1FF" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,9,0"/>
+             Stroke="{DynamicResource Violet}" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,9,0"/>
        <TextBlock Text="Run as admin" FontSize="14"/>
       </StackPanel>
      </Button>
-     <Button WindowChrome.IsHitTestVisibleInChrome="True" Focusable="False" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#29292F" Foreground="#DDDCE1" Padding="15,9" Click="Guide">
+     <ToggleButton x:Name="DarkTheme" DockPanel.Dock="Right" WindowChrome.IsHitTestVisibleInChrome="True"
+                   Cursor="Hand" Focusable="False" Width="36" Height="36" Margin="10,0,0,0"
+                   AutomationProperties.Name="Dark theme">
+      <ToggleButton.Style>
+       <Style TargetType="ToggleButton">
+        <Setter Property="ToolTip" Value="Switch to dark theme"/>
+        <Style.Triggers>
+         <Trigger Property="IsChecked" Value="True"><Setter Property="ToolTip" Value="Switch to light theme"/></Trigger>
+        </Style.Triggers>
+       </Style>
+      </ToggleButton.Style>
+      <ToggleButton.Template>
+       <ControlTemplate TargetType="ToggleButton">
+        <Border x:Name="Disc" CornerRadius="18" Background="{DynamicResource Control}">
+         <Grid Width="20" Height="20">
+          <Path x:Name="Moon" Stroke="{DynamicResource Violet}" StrokeThickness="1.7" StrokeLineJoin="Round"
+                Data="M17.8 12.1 A8 8 0 1 1 7.9 2.2 A7.5 7.5 0 0 0 17.8 12.1Z"/>
+          <Path x:Name="Sun" Visibility="Collapsed" Stroke="{DynamicResource Violet}" StrokeThickness="1.6"
+                StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                Data="M6 10A4 4 0 1 0 14 10A4 4 0 1 0 6 10 M10 1V3 M10 17V19 M1 10H3 M17 10H19 M3.6 3.6L5 5 M15 15L16.4 16.4 M3.6 16.4L5 15 M15 5L16.4 3.6"/>
+         </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+         <Trigger Property="IsChecked" Value="True">
+          <Setter TargetName="Sun" Property="Visibility" Value="Visible"/>
+          <Setter TargetName="Moon" Property="Visibility" Value="Collapsed"/>
+         </Trigger>
+         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Disc" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+        </ControlTemplate.Triggers>
+       </ControlTemplate>
+      </ToggleButton.Template>
+     </ToggleButton>
+     <Button WindowChrome.IsHitTestVisibleInChrome="True" Focusable="False" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{DynamicResource Control}" Foreground="{DynamicResource Ink}" Padding="15,9" Click="Guide">
      <StackPanel Orientation="Horizontal">
       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE897;" VerticalAlignment="Center" Margin="0,0,9,0"/>
       <TextBlock Text="Connection guide" FontSize="14"/>
@@ -200,21 +232,17 @@
    </Grid.RowDefinitions>
    <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
     <TextBlock Text="Controllers" FontSize="24" FontWeight="SemiBold"/>
-    <Border Background="#29292D" CornerRadius="5" Margin="12,5,0,3" Padding="9,0">
-      <TextBlock x:Name="CountLabel" Text="0" VerticalAlignment="Center" Foreground="#CDCBD3"/>
+     <Border Background="{DynamicResource Control}" CornerRadius="5" Margin="12,5,0,3" Padding="9,0">
+      <TextBlock x:Name="CountLabel" Text="0" VerticalAlignment="Center" Foreground="{DynamicResource Ink}"/>
     </Border>
    </StackPanel>
-   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,20">
-    <Ellipse x:Name="Light" Fill="#89DAAD" Height="8" Width="8" Margin="0,0,10,0"/>
-     <TextBlock x:Name="Status" Text="Listening" VerticalAlignment="Center" Foreground="#BFBDC6"/>
-   </StackPanel>
-   <Border x:Name="Empty" Grid.Row="1" Background="#171719" BorderThickness="1" BorderBrush="#323236" CornerRadius="12">
+   <Border x:Name="Empty" Grid.Row="1" Background="{DynamicResource Panel}" BorderThickness="1" BorderBrush="{DynamicResource Line}" CornerRadius="12">
     <Grid Margin="12">
      <Rectangle>
       <Rectangle.Fill>
        <DrawingBrush TileMode="Tile" Viewport="0,0,20,20" ViewportUnits="Absolute" Viewbox="0,0,20,20" ViewboxUnits="Absolute">
         <DrawingBrush.Drawing>
-         <GeometryDrawing Brush="#38373F"><GeometryDrawing.Geometry><EllipseGeometry Center="10,10" RadiusX="1" RadiusY="1"/></GeometryDrawing.Geometry></GeometryDrawing>
+         <GeometryDrawing Brush="{DynamicResource Line}"><GeometryDrawing.Geometry><EllipseGeometry Center="10,10" RadiusX="1" RadiusY="1"/></GeometryDrawing.Geometry></GeometryDrawing>
         </DrawingBrush.Drawing>
        </DrawingBrush>
       </Rectangle.Fill>
@@ -227,7 +255,7 @@
      <Viewbox StretchDirection="DownOnly">
       <StackPanel HorizontalAlignment="Center" Margin="0,0,0,12">
        <Canvas Width="256" Height="168" HorizontalAlignment="Center" RenderOptions.EdgeMode="Aliased">
-        <Path Fill="#101012" Data="M60 153H196V158H180V162H76V158H60Z"/>
+        <Path Fill="{DynamicResource Group}" Data="M60 153H196V158H180V162H76V158H60Z"/>
         <Path Stroke="#888391" StrokeThickness="6" Data="M128 62V40H136V36H156V31H160V19H156V15H104V20H100V32H85"/>
         <Path Fill="#DCD9E7" Data="M69 23H89V41H69Z M57 26H69V38H57Z"/>
         <Path Fill="#726D80" Data="M69 35H89V41H69Z M60 29H64V35H60Z"/>
@@ -241,7 +269,7 @@
         <Path Fill="#BAA3FF" Data="M24 50H29V57H36V62H29V69H24V62H17V57H24Z M217 21H222V28H229V33H222V40H217V33H210V28H217Z M237 96H241V100H245V104H241V108H237V104H233V100H237Z M15 118H20V123H15Z M190 12H195V17H190Z"/>
        </Canvas>
        <TextBlock Text="No controller detected, please connect" FontWeight="SemiBold" FontSize="22" HorizontalAlignment="Center" Margin="0,20,0,8"/>
-       <TextBlock x:Name="Hint" Text="Connect an Xbox or PlayStation controller via USB or Bluetooth." Foreground="#AAA8B1" HorizontalAlignment="Center"/>
+       <TextBlock x:Name="Hint" Text="Connect an Xbox or PlayStation controller via USB or Bluetooth." Foreground="{DynamicResource Muted}" HorizontalAlignment="Center"/>
        <Button Click="Refresh" HorizontalAlignment="Center" Margin="0,26,0,0">
         <StackPanel Orientation="Horizontal">
          <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" VerticalAlignment="Center" Margin="0,0,10,0"/>
@@ -256,19 +284,19 @@
     <StackPanel x:Name="Cards"/>
    </ScrollViewer>
    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,10,0,0">
-    <TextBlock Text="Supported controllers" Foreground="#98969F" FontSize="14"/>
-     <Path Fill="#BBBAC2" Width="20" Stretch="Uniform" Margin="24,0,7,0" Data="{x:Static local:ControllerArt.Xbox}"/>
-    <TextBlock Text="Xbox" Foreground="#BBBAC2"/>
-    <Path Fill="#BBBAC2" Width="23" Stretch="Uniform" Margin="24,0,7,0" Data="M8 2V20L12 22V7C12 5 14 6 14 7V13C19 16 20 6 15 4Z M7 13L1 15Q-3 18 7 19V17Q1 17 7 15Z M13 16V18Q23 14 20 17L13 20V22L23 18Q27 13 13 16"/>
-    <TextBlock Text="PlayStation" Foreground="#BBBAC2"/>
+    <TextBlock Text="Supported controllers" Foreground="{DynamicResource Muted}" FontSize="14"/>
+    <Path Fill="{DynamicResource Muted}" Width="20" Stretch="Uniform" Margin="24,0,7,0" Data="{x:Static local:ControllerArt.Xbox}"/>
+    <TextBlock Text="Xbox" Foreground="{DynamicResource Muted}"/>
+    <Path Fill="{DynamicResource Muted}" Width="23" Stretch="Uniform" Margin="24,0,7,0" Data="M8 2V20L12 22V7C12 5 14 6 14 7V13C19 16 20 6 15 4Z M7 13L1 15Q-3 18 7 19V17Q1 17 7 15Z M13 16V18Q23 14 20 17L13 20V22L23 18Q27 13 13 16"/>
+    <TextBlock Text="PlayStation" Foreground="{DynamicResource Muted}"/>
     </StackPanel>
    </Grid>
    <ContentControl x:Name="EditorHost" Grid.Row="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" MaxWidth="1340" Visibility="Collapsed"/>
    <Grid Grid.Row="1" x:Name="GuideOverlay" Visibility="Collapsed" Background="#A0101012">
-    <Border Padding="26" Width="500" CornerRadius="18" Background="#242429" VerticalAlignment="Center">
+    <Border Padding="26" Width="500" CornerRadius="18" Background="{DynamicResource Dialog}" VerticalAlignment="Center">
      <StackPanel>
       <TextBlock Text="Connection guide" FontSize="22" FontWeight="Bold"/>
-      <TextBlock x:Name="GuideText" TextWrapping="Wrap" Margin="0,18" LineHeight="21" Foreground="#DDDBE4"/>
+      <TextBlock x:Name="GuideText" TextWrapping="Wrap" Margin="0,18" LineHeight="21" Foreground="{DynamicResource Ink}"/>
       <Button Content="Done" HorizontalAlignment="Right" Click="Guide"/>
      </StackPanel>
     </Border>

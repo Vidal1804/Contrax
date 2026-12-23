@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
-using System.Windows.Media;
 
 namespace Contrax;
 
@@ -12,7 +11,7 @@ internal sealed class KeyboardWindow : Window
     [DllImport("user32.dll")] static extern nint GetWindowLongPtrW(nint hwnd, int index);
     [DllImport("user32.dll")] static extern nint SetWindowLongPtrW(nint hwnd, int index, nint value);
     readonly IOutput output;
-    readonly TextBlock status = new() { Foreground = Brushes.LightGray, FontSize = 14 };
+    readonly TextBlock status = new() { FontSize = 14 };
     readonly List<Button[]> rows = [];
     readonly string instructions;
     const double Unit = 52, Gap = 16;
@@ -21,12 +20,10 @@ internal sealed class KeyboardWindow : Window
     long repeatAt;
     bool shift;
     bool caps;
-    static readonly Brush Purple = new SolidColorBrush(Color.FromRgb(185,162,255));
-    static readonly Brush Surface = new SolidColorBrush(Color.FromRgb(49,48,56));
     internal static bool Reserved(int index) => index is >= 0 and <= 3 or 28 or >= 11 and <= 14;
     internal string Selected => Value(rows[row][col]);
 
-    public KeyboardWindow(Pad pad, Bindings map, IOutput sink)
+    public KeyboardWindow(Pad pad, IOutput sink)
     {
         output = sink;
         Title = "Contrax keyboard";
@@ -36,19 +33,22 @@ internal sealed class KeyboardWindow : Window
         Topmost = true;
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
-        Background = new SolidColorBrush(Color.FromRgb(24,24,27));
+        SetResourceReference(BackgroundProperty,"Panel");
+        status.SetResourceReference(TextBlock.ForegroundProperty,"Ink");
         var area = SystemParameters.WorkArea;
         Width = Math.Min(19 * Unit + Gap + 34,area.Width);
-        Height = Math.Min(368,area.Height);
+        Height = Math.Min(340,area.Height);
         Left = area.Left + (area.Width - Width)/2;
         Top = area.Bottom - Height - 12;
         var body = new StackPanel { Width = 19 * Unit + Gap };
-        Content = new Border { Child = new Viewbox { Child = body }, Padding = new(16), Background = Background,
-            BorderThickness = new(1), BorderBrush = Surface };
+        var frame = new Border { Child = new Viewbox { Child = body }, Padding = new(16), BorderThickness = new(1) };
+        frame.SetResourceReference(Border.BorderBrushProperty,"Line");
+        Content = frame;
         var header = new DockPanel { Margin = new(4,0,4,10) };
         var close = new Button { Width = 34, Height = 34, ToolTip = "Close keyboard",
             Style = (Style)Application.Current.MainWindow.FindResource("KeyboardClose"),
-            Background = Surface, Focusable = false, Cursor = Cursors.Hand };
+            Focusable = false, Cursor = Cursors.Hand };
+        close.SetResourceReference(Button.BackgroundProperty,"Control");
         System.Windows.Automation.AutomationProperties.SetName(close,"Close keyboard");
         close.Click += (_, _) => Close();
         DockPanel.SetDock(close,Dock.Right);
@@ -63,9 +63,6 @@ internal sealed class KeyboardWindow : Window
         AddRow(body, "Caps Lock",1.75,"asdfghjkl;'","Enter",2.25,"()_+");
         AddRow(body, "Shift",2.25,"zxcvbnm,./","Shift",2.75,"{}:;");
         AddKeys(body,[("Clear",1.5),("Home",1.25),("End",1.25),("Space",6),("←",1),("↑",1),("↓",1),("→",1),("Done",1)],"<>?\"");
-        body.Children.Add(new TextBlock { Foreground = Brushes.Silver, Margin = new(5,9,0,0),
-            Text = "Focus a text field in another app.  " +
-              (Reserved(map.Show) ? "Select Done to close." : $"{pad.Label(map.Show)} or Done closes the keyboard.") });
         PaintKeys();
     }
 
@@ -154,13 +151,11 @@ internal sealed class KeyboardWindow : Window
             b.Content = label.Length == 1 ? Value(b).ToUpperInvariant() : label;
             bool selected = r == row && c == col;
             bool active = shift && label == "Shift" || caps && label == "Caps Lock";
-            b.Background = selected ? Purple : symbolKeys.Contains(b) ? Keypad : label.Length > 1 ? Modifier : Surface;
-            b.Foreground = selected ? Brushes.Black : active || symbolKeys.Contains(b) ? Purple : Brushes.WhiteSmoke;
+            b.SetResourceReference(Button.BackgroundProperty,selected ? "Primary" : symbolKeys.Contains(b) ? "Tint" : label.Length > 1 ? "Modifier" : "Control");
+            b.SetResourceReference(Button.ForegroundProperty,selected ? "OnPrimary" : active || symbolKeys.Contains(b) ? "Violet" : "Ink");
         }
     }
 
-    static readonly Brush Keypad = new SolidColorBrush(Color.FromRgb(55,49,72));
-    static readonly Brush Modifier = new SolidColorBrush(Color.FromRgb(65,64,73));
 
     void Report(bool sent) => status.Text = sent ? instructions : "Select a text field in another app, then try again.";
     void Select()
