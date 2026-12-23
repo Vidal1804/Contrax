@@ -14,7 +14,9 @@ internal sealed class Card : Border
     readonly Diagram image;
     internal VibrationPanel Vibration { get; }
     internal Button TestButton { get; }
-    readonly TextBlock values = Mono(), held = Mono(), hint = Mono();
+    readonly TextBlock held = Mono(), hint = Mono();
+    readonly Reading lx = new("LX"), ly = new("LY"), rx = new("RX"), ry = new("RY");
+    readonly Reading lt, rt;
     readonly DesktopMode mode;
     readonly Button input, keyboard;
     BindingEditor? editor;
@@ -48,10 +50,28 @@ internal sealed class Card : Border
         var left = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new(0,0,18,0) };
         grid.Children.Add(left);
         left.Children.Add(new Viewbox { Child = image, MaxHeight = 288 });
-        values.TextAlignment = held.TextAlignment = TextAlignment.Center;
+        lt = new(device.Sony ? "L2" : "LT", true);
+        rt = new(device.Sony ? "R2" : "RT", true);
+        var readings = new Grid { MaxWidth = 390, Margin = new(0,6,0,4) };
+        for (int i = 0; i < 4; i++) readings.ColumnDefinitions.Add(new());
+        readings.RowDefinitions.Add(new());
+        readings.RowDefinitions.Add(new());
+        void Place(Reading reading, int column, int row = 0)
+        {
+            Grid.SetColumn(reading,column);
+            Grid.SetRow(reading,row);
+            Grid.SetColumnSpan(reading,row == 0 ? 1 : 2);
+            readings.Children.Add(reading);
+        }
+        Place(lx,0);
+        Place(ly,1);
+        Place(rx,2);
+        Place(ry,3);
+        Place(lt,0,1);
+        Place(rt,2,1);
+        left.Children.Add(readings);
+        held.TextAlignment = TextAlignment.Center;
         held.SetResourceReference(TextBlock.ForegroundProperty,"Violet");
-        values.SetResourceReference(TextBlock.ForegroundProperty,"Muted");
-        left.Children.Add(values);
         left.Children.Add(held);
         var right = new StackPanel { Margin = new(18,0,0,0), VerticalAlignment = VerticalAlignment.Center, MaxWidth = 340 };
         Grid.SetColumn(right, 1);
@@ -144,10 +164,58 @@ internal sealed class Card : Border
         {
             image.State = s;
             image.InvalidateVisual();
-            values.Text = $"L ({s.LX,4},{s.LY,4})   R ({s.RX,4},{s.RY,4})\n" +
-                $"{(pad.Sony ? "L2" : "LT")} {s.LT,3}%      {(pad.Sony ? "R2" : "RT")} {s.RT,3}%";
+            lx.Set(s.LX);
+            ly.Set(s.LY);
+            rx.Set(s.RX);
+            ry.Set(s.RY);
+            lt.Set(s.LT);
+            rt.Set(s.RT);
             last = s;
             first = false;
+        }
+    }
+
+    sealed class Reading : Border
+    {
+        readonly TextBlock value = new() { FontSize = 14, FontWeight = FontWeights.SemiBold,
+            HorizontalAlignment = HorizontalAlignment.Right };
+        readonly ScaleTransform? fill;
+        int? previous;
+
+        public Reading(string label, bool trigger = false)
+        {
+            Height = 32;
+            Margin = new(3);
+            CornerRadius = new(7);
+            BorderThickness = new(1);
+            SetResourceReference(BackgroundProperty,"Inset");
+            SetResourceReference(BorderBrushProperty,"Line");
+            var layers = new Grid();
+            Child = layers;
+            if (trigger)
+            {
+                fill = new ScaleTransform(0,1);
+                var bar = new Border { CornerRadius = new(6), Opacity = .32, RenderTransform = fill };
+                bar.SetResourceReference(BackgroundProperty,"Primary");
+                layers.Children.Add(bar);
+            }
+            var text = new Grid { Margin = new(8,0,8,0), VerticalAlignment = VerticalAlignment.Center };
+            var name = new TextBlock { Text = label, FontSize = 12, FontWeight = FontWeights.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center };
+            name.SetResourceReference(TextBlock.ForegroundProperty,"Muted");
+            value.SetResourceReference(TextBlock.ForegroundProperty,"Ink");
+            text.Children.Add(name);
+            text.Children.Add(value);
+            layers.Children.Add(text);
+            Set(0);
+        }
+
+        public void Set(int number)
+        {
+            if (number == previous) return;
+            previous = number;
+            value.Text = fill == null ? number.ToString() : $"{number}%";
+            if (fill != null) fill.ScaleX = number / 100d;
         }
     }
 
