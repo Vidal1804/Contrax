@@ -1,0 +1,51 @@
+# .NET and WPF build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+*_wpftmp.csproj
+*.binlog
+
+# Local release packages (native/SDL3.dll is a required build input)
+/Contrax-*.zip
+*.nupkg
+*.snupkg
+
+# Test results, logs and diagnostics
+TestResults/
+*.log
+*.trx
+*.coverage
+*.coveragexml
+*.dmp
+*.mdmp
+
+# Visual Studio, Rider and local editor state
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.suo
+*.user
+*.rsuser
+*.DotSettings.user
+*.sln.docstates
+
+# Local configuration and signing credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pubxml.user
+
+# OS metadata and temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.swp
+*~

@@ -1,0 +1,100 @@
+<UserControl x:Class="Contrax.VibrationPanel" x:ClassModifier="internal"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <Style x:Key="Rail" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RepeatButton">
+      <Grid Background="Transparent">
+       <Border Height="5" CornerRadius="2" Background="{TemplateBinding Background}"/>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#CAC8D3"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border Name="Surface" Background="#29292F" Margin="3,0" Padding="4,8" CornerRadius="5">
+       <ContentPresenter HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="Surface" Property="Background" Value="#393842"/>
+       </Trigger>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Surface" Property="Background" Value="#B9A2FF"/>
+        <Setter Property="Foreground" Value="#19132C"/>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </UserControl.Resources>
+ <Border Margin="0,16,0,0" BorderBrush="#37363F" BorderThickness="1" CornerRadius="9" Background="#1E1E22" Padding="18,14">
+  <StackPanel>
+   <DockPanel>
+    <ToggleButton x:Name="Switch" DockPanel.Dock="Right" Cursor="Hand" AutomationProperties.Name="Run vibration test"
+                  Checked="Start" Unchecked="Stop">
+     <ToggleButton.Template>
+      <ControlTemplate TargetType="ToggleButton">
+       <Border Name="Track" Background="#50505A" Width="46" Height="25" CornerRadius="13" Padding="4">
+        <Ellipse Name="Knob" Fill="White" Width="17" HorizontalAlignment="Left"/>
+       </Border>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsChecked" Value="True">
+         <Setter TargetName="Track" Property="Background" Value="#B9A2FF"/>
+         <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+         <Setter TargetName="Knob" Property="Fill" Value="#201A30"/>
+        </Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate>
+     </ToggleButton.Template>
+    </ToggleButton>
+    <TextBlock Text="Vibration test" FontWeight="SemiBold" Foreground="#F1EFF5" VerticalAlignment="Center"/>
+    <TextBlock x:Name="StateLabel" Text="Off" Foreground="#BBB6CA" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,0"/>
+   </DockPanel>
+   <UniformGrid Rows="1" Margin="-3,15,-3,14" x:Name="Patterns">
+    <RadioButton Content="Steady" IsChecked="True"/>
+    <RadioButton Content="Pulse"/>
+    <RadioButton Content="Heartbeat"/>
+    <RadioButton Content="Wave"/>
+    <RadioButton Content="Alternating" ToolTip="Alternate low and high frequency motors"/>
+   </UniformGrid>
+   <DockPanel>
+    <TextBlock Text="Intensity" Foreground="#CCC9D5" FontSize="14" VerticalAlignment="Center" Margin="0,0,16,0"/>
+    <TextBlock DockPanel.Dock="Right" Text="{Binding ElementName=Intensity, Path=Value, StringFormat={}{0:0}%}"
+               Foreground="#C5AEFF" Width="54" TextAlignment="Right" VerticalAlignment="Center"/>
+    <Slider x:Name="Intensity" Minimum="0" Maximum="100" Value="50" IsSnapToTickEnabled="True"
+            IsMoveToPointEnabled="True" TickFrequency="1" Height="22" Cursor="Hand" AutomationProperties.Name="Vibration intensity">
+     <Slider.Template>
+      <ControlTemplate TargetType="Slider">
+       <Track x:Name="PART_Track">
+        <Track.DecreaseRepeatButton>
+         <RepeatButton Style="{StaticResource Rail}" Background="#B9A2FF" Command="Slider.DecreaseLarge"/>
+        </Track.DecreaseRepeatButton>
+        <Track.Thumb>
+         <Thumb Width="16">
+          <Thumb.Template>
+           <ControlTemplate TargetType="Thumb"><Ellipse Height="16" Fill="#D8CBFF"/></ControlTemplate>
+          </Thumb.Template>
+         </Thumb>
+        </Track.Thumb>
+        <Track.IncreaseRepeatButton>
+         <RepeatButton Style="{StaticResource Rail}" Background="#484650" Command="Slider.IncreaseLarge"/>
+        </Track.IncreaseRepeatButton>
+       </Track>
+      </ControlTemplate>
+     </Slider.Template>
+    </Slider>
+   </DockPanel>
+  </StackPanel>
+ </Border>
+</UserControl>

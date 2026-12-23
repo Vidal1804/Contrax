@@ -1,0 +1,188 @@
+<UserControl x:Class="Contrax.BindingEditor" x:ClassModifier="internal"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:Contrax"
+ Focusable="True" Background="#111113" Foreground="#F3F2F6" FontSize="14">
+ <UserControl.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#303037"/>
+   <Setter Property="Foreground" Value="#F3F2F6"/>
+   <Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Margin" Value="3"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="6,7"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Surface" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".77"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".55"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#B9A2FF"/>
+   <Setter Property="Foreground" Value="#1C142C"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style x:Key="category" TargetType="TextBlock">
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Margin" Value="3,0,0,4"/>
+  </Style>
+  <Style x:Key="panel" TargetType="Border">
+   <Setter Property="Background" Value="#141416"/>
+   <Setter Property="CornerRadius" Value="12"/>
+   <Setter Property="Padding" Value="10,9"/>
+   <Setter Property="Margin" Value="0,0,0,9"/>
+  </Style>
+  <Style TargetType="ToggleButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Foreground" Value="#E2DFEB"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ToggleButton">
+      <StackPanel Orientation="Horizontal" Background="Transparent" Margin="3,0">
+       <Border Name="Track" Background="#4D4C58" Width="33" Height="19" CornerRadius="10" Padding="3" Margin="0,0,8,0">
+        <Ellipse Name="Thumb" Width="13" Fill="#F0EFF6" HorizontalAlignment="Left"/>
+       </Border>
+       <ContentPresenter VerticalAlignment="Center"/>
+      </StackPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="Track" Property="Background" Value="#B9A2FF"/>
+        <Setter TargetName="Thumb" Property="Fill" Value="#211B32"/>
+        <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+       </Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".42"/></Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#B9A2FF"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </UserControl.Resources>
+ <Grid Background="#111113">
+  <DockPanel Margin="24,18">
+   <DockPanel DockPanel.Dock="Top" Margin="0,0,0,18">
+     <Button Content="←" ToolTip="Back to controllers" AutomationProperties.Name="Back to controllers" Width="38" Click="Cancel" Margin="0,0,12,0"/>
+     <TextBlock Text="Change Keybinds" FontSize="24" VerticalAlignment="Center" FontWeight="SemiBold"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <Ellipse Width="10" Height="10" Fill="#5DE3F3" Margin="0,0,7,0"/>
+     <TextBlock Text="Keyboard"/>
+     <Ellipse Width="10" Height="10" Fill="#FFA45D" Margin="20,0,7,0"/>
+     <TextBlock Text="Mouse"/>
+     <Ellipse Width="10" Height="10" Fill="#B9A2FF" Margin="20,0,7,0"/>
+     <TextBlock Text="Custom"/>
+    </StackPanel>
+   </DockPanel>
+   <DockPanel DockPanel.Dock="Bottom" Margin="0,15,0,0">
+    <Button DockPanel.Dock="Right" Style="{StaticResource primary}" Content="Save changes" Width="148" Click="Save"/>
+    <Button DockPanel.Dock="Right" Content="Cancel" Width="112" Click="Cancel"/>
+    <TextBlock x:Name="Message" Foreground="#BDBBC8" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+   </DockPanel>
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="360"/></Grid.ColumnDefinitions>
+    <Border Background="#1B1B1F" CornerRadius="16" Margin="0,0,16,0" Padding="16">
+     <DockPanel>
+      <TextBlock DockPanel.Dock="Top" x:Name="Device" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Foreground="#D7D6E0" FontWeight="SemiBold" FontSize="17" Margin="0,5,0,0"/>
+      <StackPanel DockPanel.Dock="Bottom">
+       <WrapPanel x:Name="Extras" HorizontalAlignment="Center"/>
+       <TextBlock x:Name="Hover" TextAlignment="Center" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Margin="0,12,0,6"/>
+       <TextBlock Text="Sticks: inner circle for click, outer ring for movement." TextWrapping="Wrap" TextAlignment="Center" Foreground="#B4B1BD" Margin="0,0,0,6"/>
+      </StackPanel>
+      <Viewbox>
+        <Canvas x:Name="Gamepad" Width="420" Height="318">
+         <Path Fill="#33333D" Stroke="#72717F" StrokeThickness="1.5" Data="{x:Static local:ControllerArt.Shell}"/>
+       </Canvas>
+      </Viewbox>
+     </DockPanel>
+    </Border>
+    <Border Grid.Column="1" Background="#202024" CornerRadius="16" Padding="12">
+     <ScrollViewer x:Name="ActionScroll" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <Border Style="{StaticResource panel}">
+       <StackPanel>
+       <DockPanel>
+        <Button DockPanel.Dock="Right" x:Name="UnassignButton" Content="Unassign" Click="Unassign" Background="#CB414E" Foreground="White" Padding="12,5" Margin="3,0" FontSize="13"/>
+        <TextBlock x:Name="ControlName" FontSize="17" VerticalAlignment="Center" FontWeight="SemiBold" Margin="3,0"/>
+       </DockPanel>
+       <TextBlock x:Name="Current" TextTrimming="CharacterEllipsis" Foreground="#C5C1CF" Margin="3,4,0,0"/>
+       <UniformGrid x:Name="RepeatOptions" Columns="2" Margin="0,12,0,2">
+        <ToggleButton x:Name="RepeatSwitch" Content="Repeat" ToolTip="Repeat while held" Click="ChangeMode"/>
+        <ToggleButton x:Name="ToggleSwitch" Content="Toggle" ToolTip="Repeat until pressed again" Click="ChangeMode"/>
+       </UniformGrid>
+       </StackPanel>
+       </Border>
+       <Border Style="{StaticResource panel}">
+       <StackPanel>
+       <TextBlock Text="Assign Mouse Action" Foreground="#FFA45D" Style="{StaticResource category}"/>
+       <UniformGrid x:Name="Movement" Columns="2">
+        <Button Content="Move pointer" Tag="Pointer" Click="Choose"/>
+        <Button Content="Scroll vertically" Tag="Wheel" Click="Choose"/>
+       </UniformGrid>
+       <UniformGrid Columns="2">
+        <Button Content="RClick" Tag="Right" Click="Choose"/>
+        <Button Content="LClick" Tag="Left" Click="Choose"/>
+        <Button Content="Scroll Up" Tag="ScrollUp" Click="Choose"/>
+        <Button Content="Scroll Down" Tag="ScrollDown" Click="Choose"/>
+        <Button Content="Middle Click" Tag="Middle" Click="Choose"/>
+        <Button Content="Custom…" Tag="Mouse" Click="Capture"/>
+       </UniformGrid>
+       </StackPanel>
+       </Border>
+       <Border Style="{StaticResource panel}">
+       <StackPanel>
+       <TextBlock Text="Assign Keyboard Action" Foreground="#5DE3F3" Style="{StaticResource category}"/>
+       <UniformGrid Columns="2">
+        <Button Content="Press…" Tag="Key" Click="Capture"/>
+        <Button Content="Quick text…" Tag="Text" Click="Capture"/>
+       </UniformGrid>
+       <Button x:Name="MakeKeypad" Content="Make keypad" Tag="Keypad" Click="Capture"/>
+       </StackPanel>
+       </Border>
+       <Border Style="{StaticResource panel}" Margin="0">
+       <StackPanel>
+       <TextBlock Text="Assign Custom Action" Foreground="#B9A2FF" Style="{StaticResource category}"/>
+       <UniformGrid Columns="2">
+        <Button Content="Input Mode Off" Tag="Disable" Click="Choose"/>
+        <Button Content="Show Keyboard" Tag="Show" Click="Choose"/>
+       </UniformGrid>
+       </StackPanel>
+       </Border>
+      </StackPanel>
+     </ScrollViewer>
+    </Border>
+   </Grid>
+  </DockPanel>
+  <Grid x:Name="Overlay" Background="#C0101014" Visibility="Collapsed" Focusable="True">
+   <Border Background="#222228" Width="460" VerticalAlignment="Center" Padding="24" CornerRadius="16" BorderBrush="#4B4A55" BorderThickness="1">
+    <StackPanel>
+     <TextBlock x:Name="CaptureTitle" FontSize="20" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Instructions" Foreground="#C6C3D0" TextWrapping="Wrap" Margin="0,10,0,12"/>
+      <TextBlock x:Name="Sequence" Foreground="#60DEE9" FontSize="19" TextWrapping="Wrap"/>
+      <Grid x:Name="KeypadEditor" Visibility="Collapsed" Margin="0,4,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="58"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <Button Grid.Column="1" x:Name="UpKey" Tag="0" Click="PickDirection"/>
+       <Button Grid.Row="1" x:Name="LeftKey" Tag="1" Click="PickDirection"/>
+       <Button Grid.Row="1" Grid.Column="1" x:Name="DownKey" Tag="2" Click="PickDirection"/>
+       <Button Grid.Row="1" Grid.Column="2" x:Name="RightKey" Tag="3" Click="PickDirection"/>
+       <Button Grid.Row="2" Grid.ColumnSpan="3" Content="Reset to WASD" HorizontalAlignment="Center" Background="Transparent" Foreground="#B9A2FF" Click="ResetKeypad"/>
+      </Grid>
+     <TextBox x:Name="Literal" Background="#16161A" Foreground="White" BorderBrush="#575562" Padding="10" MaxLength="256" CaretBrush="White"/>
+     <UniformGrid x:Name="CaptureButtons" Rows="1" Margin="0,14,0,0">
+      <Button x:Name="EnterKey" Content="Add Enter" Click="AddEnter"/>
+      <Button Content="Cancel" Click="Cancel"/>
+      <Button Style="{StaticResource primary}" Content="Assign" Click="Confirm"/>
+     </UniformGrid>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </Grid>
+</UserControl>

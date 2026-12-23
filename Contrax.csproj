@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>icon\Contrax.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="icon\Contrax.ico;icon\Contrax-title.png;Fonts\*.ttf;Fonts\*.otf"/>
+    <None Update="Fonts\OFL.txt" CopyToOutputDirectory="PreserveNewest"/>
+    <None Update="native\SDL3.dll" Link="SDL3.dll" CopyToOutputDirectory="PreserveNewest"/>
+    <None Update="SDL-LICENSE.txt" CopyToOutputDirectory="PreserveNewest"/>
+    <None Update="README.md" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,277 @@
+<Window x:Class="Contrax.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:Contrax"
+ Title="Contrax" Width="1080" Height="784" MinWidth="800" MinHeight="570"
+ FontFamily="{x:Static local:ControllerArt.Font}" Icon="/icon/Contrax.ico"
+ Background="#101011" Foreground="#F1EFF5" FontSize="15" WindowStartupLocation="CenterScreen">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="57" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Window.Resources>
+  <Style TargetType="Button" x:Key="CaptionButton">
+   <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+   <Setter Property="Height" Value="34"/>
+   <Setter Property="Width" Value="40"/>
+   <Setter Property="Margin" Value="2,0"/>
+   <Setter Property="Foreground" Value="#E3E0ED"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Background="{TemplateBinding Background}" CornerRadius="9">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="#403952"/>
+       </Trigger>
+       <MultiTrigger>
+        <MultiTrigger.Conditions>
+         <Condition Property="IsMouseOver" Value="True"/>
+         <Condition Property="Tag" Value="Close"/>
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="#BD3546"/>
+       </MultiTrigger>
+       <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".6"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="KeyboardClose" TargetType="Button">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Surface" Background="{TemplateBinding Background}">
+       <Path Data="M0 0L12 12M0 12L12 0" Stroke="White" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#BD3546"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="KeyboardKey" TargetType="Button">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border Name="Cap" Background="{TemplateBinding Background}" CornerRadius="5"
+              BorderThickness="1,1,1,3" BorderBrush="#44000000">
+       <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" RecognizesAccessKey="False"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Cap" Property="BorderBrush" Value="#998EBA"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Cap" Property="Opacity" Value=".72"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#B9A2FF"/>
+   <Setter Property="Foreground" Value="#1B142B"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Padding" Value="24,11"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+       <Border Background="{TemplateBinding Background}" CornerRadius="24" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".85"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".65"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Foreground" Value="#F3F1FC"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="ComboBox">
+      <Grid>
+       <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand"
+        IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+        <ToggleButton.Template>
+         <ControlTemplate TargetType="ToggleButton">
+          <Border Name="Surface" Background="#303037" CornerRadius="7">
+           <Path Data="M0 0L4 4L8 0" Stroke="#C5C1CF" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          </Border>
+          <ControlTemplate.Triggers>
+           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#42414C"/></Trigger>
+          </ControlTemplate.Triggers>
+         </ControlTemplate>
+        </ToggleButton.Template>
+       </ToggleButton>
+       <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center" Margin="10,0,24,0" IsHitTestVisible="False"/>
+       <Popup Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True">
+        <Border Background="#28282E" BorderBrush="#464551" BorderThickness="1" CornerRadius="6" Padding="4"
+                MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+         <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+        </Border>
+       </Popup>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+   <Setter Property="ItemContainerStyle">
+    <Setter.Value>
+     <Style TargetType="ComboBoxItem">
+      <Setter Property="Template">
+       <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+         <Border Name="Option" Background="Transparent" Padding="7,5" CornerRadius="5">
+          <ContentPresenter TextElement.Foreground="#F1EFF5"/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Option" Property="Background" Value="#52476B"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value>
+      </Setter>
+     </Style>
+    </Setter.Value>
+   </Setter>
+  </Style>
+ </Window.Resources>
+  <Grid x:Name="FrameRoot">
+  <Grid.RowDefinitions>
+    <RowDefinition Height="62"/><RowDefinition/>
+  </Grid.RowDefinitions>
+   <Border Background="#19191D" BorderBrush="#313038" BorderThickness="0,0,0,1" Padding="16,0,10,0">
+    <DockPanel>
+     <Image Width="48" Height="48" Source="/icon/Contrax-title.png" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock Text="Contrax" FontSize="23" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0"/>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Border Background="#3A3940" Width="1" Height="22" Margin="18,0,10,0"/>
+      <Button x:Name="MinButton" Style="{StaticResource CaptionButton}" ToolTip="Minimize" AutomationProperties.Name="Minimize" Click="Minimize">
+       <Path Data="M0 6H13" Stroke="#DEDCEA" StrokeThickness="1.5"/>
+      </Button>
+      <Button x:Name="SizeButton" Style="{StaticResource CaptionButton}" ToolTip="Maximize" AutomationProperties.Name="Maximize or restore" Click="ResizeWindow">
+       <Path x:Name="SizeIcon" Data="M0 0H12V12H0Z" Stroke="#DEDCEA" StrokeThickness="1.4"/>
+      </Button>
+      <Button x:Name="CloseButton" Style="{StaticResource CaptionButton}" Tag="Close" ToolTip="Close" AutomationProperties.Name="Close" Click="Exit">
+       <Path Data="M0 0L12 12M0 12L12 0" Stroke="#DEDCEA" StrokeThickness="1.5"/>
+      </Button>
+     </StackPanel>
+     <Button x:Name="AdminButton" DockPanel.Dock="Right" WindowChrome.IsHitTestVisibleInChrome="True"
+             Focusable="False" VerticalAlignment="Center" Background="#332D43" Foreground="#D3C3FF"
+             Padding="15,9" Margin="10,0,0,0" Click="RunAsAdmin"
+             ToolTipService.InitialShowDelay="300" ToolTipService.ShowDuration="20000">
+      <Button.ToolTip>
+       <ToolTip Placement="Bottom" VerticalOffset="8" HasDropShadow="False"
+                FontFamily="{x:Static local:ControllerArt.Font}" FontSize="14">
+        <ToolTip.Template>
+         <ControlTemplate TargetType="ToolTip">
+          <Border Background="#242429" CornerRadius="12" BorderBrush="#494355" BorderThickness="1" Padding="16">
+           <ContentPresenter/>
+          </Border>
+         </ControlTemplate>
+        </ToolTip.Template>
+        <StackPanel Width="310">
+         <TextBlock Text="Input not working in a game or app?" Foreground="#D3C3FF" FontWeight="SemiBold" Margin="0,0,0,7"/>
+         <TextBlock TextWrapping="Wrap" Foreground="#E3E1EA" LineHeight="20"
+                    Text="Windows can block Contrax from sending input to a window running with higher permissions. Restarting Contrax as administrator can help. Some games also block simulated input independently."/>
+        </StackPanel>
+       </ToolTip>
+      </Button.ToolTip>
+      <StackPanel Orientation="Horizontal">
+       <Path Data="M7 1L13 3V7Q13 12 7 15Q1 12 1 7V3Z M7 1V15 M1 7H13"
+             Stroke="#C7B1FF" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,9,0"/>
+       <TextBlock Text="Run as admin" FontSize="14"/>
+      </StackPanel>
+     </Button>
+     <Button WindowChrome.IsHitTestVisibleInChrome="True" Focusable="False" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#29292F" Foreground="#DDDCE1" Padding="15,9" Click="Guide">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE897;" VerticalAlignment="Center" Margin="0,0,9,0"/>
+      <TextBlock Text="Connection guide" FontSize="14"/>
+     </StackPanel>
+    </Button>
+   </DockPanel>
+  </Border>
+   <Grid x:Name="Dashboard" Grid.Row="1" Margin="48,24,48,18" MaxWidth="1160">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="54"/><RowDefinition/><RowDefinition Height="54"/>
+   </Grid.RowDefinitions>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+    <TextBlock Text="Controllers" FontSize="24" FontWeight="SemiBold"/>
+    <Border Background="#29292D" CornerRadius="5" Margin="12,5,0,3" Padding="9,0">
+      <TextBlock x:Name="CountLabel" Text="0" VerticalAlignment="Center" Foreground="#CDCBD3"/>
+    </Border>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,20">
+    <Ellipse x:Name="Light" Fill="#89DAAD" Height="8" Width="8" Margin="0,0,10,0"/>
+     <TextBlock x:Name="Status" Text="Listening" VerticalAlignment="Center" Foreground="#BFBDC6"/>
+   </StackPanel>
+   <Border x:Name="Empty" Grid.Row="1" Background="#171719" BorderThickness="1" BorderBrush="#323236" CornerRadius="12">
+    <Grid Margin="12">
+     <Rectangle>
+      <Rectangle.Fill>
+       <DrawingBrush TileMode="Tile" Viewport="0,0,20,20" ViewportUnits="Absolute" Viewbox="0,0,20,20" ViewboxUnits="Absolute">
+        <DrawingBrush.Drawing>
+         <GeometryDrawing Brush="#38373F"><GeometryDrawing.Geometry><EllipseGeometry Center="10,10" RadiusX="1" RadiusY="1"/></GeometryDrawing.Geometry></GeometryDrawing>
+        </DrawingBrush.Drawing>
+       </DrawingBrush>
+      </Rectangle.Fill>
+      <Rectangle.OpacityMask>
+       <RadialGradientBrush RadiusX=".65" RadiusY=".65" Center=".5,.42" GradientOrigin=".5,.42">
+        <GradientStop Color="White"/><GradientStop Color="Transparent" Offset="1"/>
+       </RadialGradientBrush>
+      </Rectangle.OpacityMask>
+     </Rectangle>
+     <Viewbox StretchDirection="DownOnly">
+      <StackPanel HorizontalAlignment="Center" Margin="0,0,0,12">
+       <Canvas Width="256" Height="168" HorizontalAlignment="Center" RenderOptions.EdgeMode="Aliased">
+        <Path Fill="#101012" Data="M60 153H196V158H180V162H76V158H60Z"/>
+        <Path Stroke="#888391" StrokeThickness="6" Data="M128 62V40H136V36H156V31H160V19H156V15H104V20H100V32H85"/>
+        <Path Fill="#DCD9E7" Data="M69 23H89V41H69Z M57 26H69V38H57Z"/>
+        <Path Fill="#726D80" Data="M69 35H89V41H69Z M60 29H64V35H60Z"/>
+        <Path Fill="#686372" Data="M68 48H101V60H68Z M155 48H188V60H155Z"/>
+        <Path Fill="#827C98" Data="M60 58H196V66H204V82H210V104H216V135H210V143H184V137H176V127H168V121H88V127H80V137H72V143H46V135H40V104H46V82H52V66H60Z"/>
+        <Path Fill="#C1BED1" Data="M60 54H196V62H204V78H210V100H216V125H210V133H184V127H176V117H168V111H88V117H80V127H72V133H46V125H40V100H46V78H52V62H60Z"/>
+        <Path Fill="#EBE9F5" Data="M60 54H196V60H60V68H52V62H60Z M46 78H52V100H46Z M40 100H46V120H40Z"/>
+        <Path Fill="#34313E" Data="M74 68H86V80H98V92H86V104H74V92H62V80H74Z M109 94H123V100H109Z M133 94H147V100H133Z"/>
+        <Path Fill="#514568" Data="M170 66H182V78H170Z M170 94H182V106H170Z M156 80H168V92H156Z M184 80H196V92H184Z"/>
+        <Path Fill="#9567F4" Data="M170 64H182V74H170Z M170 92H182V102H170Z M156 78H168V88H156Z M184 78H196V88H184Z"/>
+        <Path Fill="#BAA3FF" Data="M24 50H29V57H36V62H29V69H24V62H17V57H24Z M217 21H222V28H229V33H222V40H217V33H210V28H217Z M237 96H241V100H245V104H241V108H237V104H233V100H237Z M15 118H20V123H15Z M190 12H195V17H190Z"/>
+       </Canvas>
+       <TextBlock Text="No controller detected, please connect" FontWeight="SemiBold" FontSize="22" HorizontalAlignment="Center" Margin="0,20,0,8"/>
+       <TextBlock x:Name="Hint" Text="Connect an Xbox or PlayStation controller via USB or Bluetooth." Foreground="#AAA8B1" HorizontalAlignment="Center"/>
+       <Button Click="Refresh" HorizontalAlignment="Center" Margin="0,26,0,0">
+        <StackPanel Orientation="Horizontal">
+         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <TextBlock x:Name="RefreshLabel" Text="Refresh" FontSize="16"/>
+        </StackPanel>
+       </Button>
+      </StackPanel>
+     </Viewbox>
+    </Grid>
+   </Border>
+   <ScrollViewer Grid.Row="1" x:Name="Scroller" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+    <StackPanel x:Name="Cards"/>
+   </ScrollViewer>
+   <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,10,0,0">
+    <TextBlock Text="Supported controllers" Foreground="#98969F" FontSize="14"/>
+     <Path Fill="#BBBAC2" Width="20" Stretch="Uniform" Margin="24,0,7,0" Data="{x:Static local:ControllerArt.Xbox}"/>
+    <TextBlock Text="Xbox" Foreground="#BBBAC2"/>
+    <Path Fill="#BBBAC2" Width="23" Stretch="Uniform" Margin="24,0,7,0" Data="M8 2V20L12 22V7C12 5 14 6 14 7V13C19 16 20 6 15 4Z M7 13L1 15Q-3 18 7 19V17Q1 17 7 15Z M13 16V18Q23 14 20 17L13 20V22L23 18Q27 13 13 16"/>
+    <TextBlock Text="PlayStation" Foreground="#BBBAC2"/>
+    </StackPanel>
+   </Grid>
+   <ContentControl x:Name="EditorHost" Grid.Row="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" MaxWidth="1340" Visibility="Collapsed"/>
+   <Grid Grid.Row="1" x:Name="GuideOverlay" Visibility="Collapsed" Background="#A0101012">
+    <Border Padding="26" Width="500" CornerRadius="18" Background="#242429" VerticalAlignment="Center">
+     <StackPanel>
+      <TextBlock Text="Connection guide" FontSize="22" FontWeight="Bold"/>
+      <TextBlock x:Name="GuideText" TextWrapping="Wrap" Margin="0,18" LineHeight="21" Foreground="#DDDBE4"/>
+      <Button Content="Done" HorizontalAlignment="Right" Click="Guide"/>
+     </StackPanel>
+    </Border>
+   </Grid>
+ </Grid>
+</Window>
