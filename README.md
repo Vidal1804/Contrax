@@ -1,5 +1,7 @@
 # Contrax
 
+![Contrax dashboard with an Xbox controller connected, showing live stick coordinates, trigger pressure, and controller actions](docs/interface.png)
+
 Run `Contrax.exe` with its accompanying DLLs on Windows x64 with the .NET 10 Desktop Runtime. SDL3 handles controllers over USB and Bluetooth. Contrax includes [Giphurs](https://www.1001fonts.com/giphurs-font.html) by the Giphurs Project Authors under the SIL Open Font License (see `Fonts/OFL.txt`).
 
 ## Input Mode

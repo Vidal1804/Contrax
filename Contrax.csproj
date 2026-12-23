@@ -14,5 +14,6 @@
     <None Update="native\SDL3.dll" Link="SDL3.dll" CopyToOutputDirectory="PreserveNewest"/>
     <None Update="SDL-LICENSE.txt" CopyToOutputDirectory="PreserveNewest"/>
     <None Update="README.md" CopyToOutputDirectory="PreserveNewest"/>
+    <None Update="docs\interface.png" CopyToOutputDirectory="PreserveNewest"/>
   </ItemGroup>
 </Project>
